@@ -115,6 +115,7 @@ export function validateJobPayload(body, settings) {
   const maxRecipients = Math.min(500, Number(settings?.maxRecipientsPerJob || 500));
 
   if (parsed.repeatError) errors.push(parsed.repeatError);
+  if (body?.startAt != null && body.startAt !== "" && (typeof body.startAt !== "string" || !Number.isFinite(Date.parse(body.startAt)))) errors.push("startAt must be a valid date string");
   if (!jobKey) errors.push("jobKey is required");
   if (jobKey.length > MAX_JOB_KEY_CHARS) errors.push("jobKey is too long");
   if (!name) errors.push("name is required");
