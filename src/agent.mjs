@@ -12,7 +12,7 @@ async function request(route, options = {}, auth = true) {
   };
   if (auth) headers["x-gmail-control-key"] = key;
 
-  const response = await fetch(base + route, { ...options, headers });
+  const response = await fetch(base + route, { ...options, headers, redirect: "error", signal: AbortSignal.timeout(route === "/api/agent/backup" ? 120000 : 30000) });
   const text = await response.text();
   let data;
   try { data = text ? JSON.parse(text) : null; } catch { data = { raw: text }; }
