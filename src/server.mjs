@@ -1,5 +1,6 @@
 import "dotenv/config";
 import express from "express";
+import { readFileSync } from "node:fs";
 import {
   accountProfile,
   authorizationUrl,
@@ -65,7 +66,7 @@ import {
   publicError,
 } from "./utils.mjs";
 
-const VERSION = "2.0.0";
+const VERSION = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8")).version;
 const app = express();
 const host = process.env.HOST || "127.0.0.1";
 const port = clampInt(process.env.PORT, 1024, 65535, 4317);
